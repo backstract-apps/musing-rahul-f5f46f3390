@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: musing-rahul-f5f46f3390-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-southeast-1-backstractelb-6da0cb-coll-f432c6a3ddf44c1dab8e770547709b8c/ # e.g. /infallible-naveen-... musing-rahul-f5f46f3390/
+  scaleTargetRef:
+    name: musing-rahul-f5f46f3390-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: musing-rahul-f5f46f3390-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
